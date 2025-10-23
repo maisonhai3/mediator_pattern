@@ -3,7 +3,9 @@ import ChatRoom.ChatRoomMediator;
 import ChatRoom.User;
 
 void main() {
-    IO.println("=== ChatRoom Mediator Demo ===\n");
+    MemoryMonitor.printMemoryUsage("Application Start");
+
+    IO.println("\n=== ChatRoom Mediator Demo ===\n");
 
     // Create a chat room
     ChatRoomMediator chatRoom = new ChatRoom();
@@ -13,8 +15,10 @@ void main() {
     User bob = new User("Bob", chatRoom);
     User charlie = new User("Charlie", chatRoom);
 
+    MemoryMonitor.printMemoryUsage("After Object Creation");
+
     // Users join the chat room
-    IO.println("--- Users joining the chat room ---");
+    IO.println("\n--- Users joining the chat room ---");
     alice.joinRoom();
     bob.joinRoom();
     charlie.joinRoom();
@@ -30,6 +34,10 @@ void main() {
 
     IO.println("\n--- Alice sends another message (Charlie won't receive it) ---");
     alice.sendMessage("Did Charlie leave?");
+
+    MemoryMonitor.printMemoryUsage("Before GC");
+    MemoryMonitor.forceGarbageCollection();
+    MemoryMonitor.printMemoryUsage("After GC");
 
     IO.println("\n=== Demo Complete ===");
 }
